@@ -16,9 +16,9 @@ Route::get('/', function () {
 });
 
 Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+        Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::get('/api-login', [AuthController::class, 'loginWithApiToken'])->name('api-login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 
     Route::middleware('admin')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

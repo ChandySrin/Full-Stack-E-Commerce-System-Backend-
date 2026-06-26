@@ -22,20 +22,30 @@
                     <tr>
                         <td>{{ $category->name }}</td>
                         <td>{{ str($category->description)->limit(80) }}</td>
-                        <td><span class="badge {{ $category->status ? 'on' : 'off' }}">{{ $category->status ? 'Active' : 'Inactive' }}</span></td>
+                        <td><span
+                                class="badge {{ $category->status ? 'on' : 'off' }}">{{ $category->status ? 'Active' : 'Inactive' }}</span>
+                        </td>
                         <td>
                             <div class="actions">
-                                <a class="btn secondary" href="{{ route('admin.categories.edit', $category) }}">Edit</a>
-                                <form action="{{ route('admin.categories.destroy', $category) }}" method="POST" onsubmit="return confirm('Delete this category?')">
+                                <a class="btn secondary" href="{{ route('admin.categories.edit', $category) }}"><span
+                                        class="material-symbols-outlined">
+                                        edit
+                                    </span></a>
+                                <form action="{{ route('admin.categories.destroy', $category) }}" method="POST"
+                                    onsubmit="return confirm('Delete this category?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button class="btn danger" type="submit">Delete</button>
+                                    <button class="btn danger" type="submit"><span class="material-symbols-outlined">
+                                            delete_outline
+                                        </span></button>
                                 </form>
                             </div>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="muted">No categories yet.</td></tr>
+                    <tr>
+                        <td colspan="4" class="muted">No categories yet.</td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>

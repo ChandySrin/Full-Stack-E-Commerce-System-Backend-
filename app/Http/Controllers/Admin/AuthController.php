@@ -51,7 +51,7 @@ class AuthController extends Controller
 
         if (! $user?->isAdmin()) {
             return redirect()
-                ->route('admin.login')
+                ->route('admin.auth.login')
                 ->withErrors(['email' => 'Please login with an admin account.']);
         }
 
@@ -68,6 +68,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->away(config('app.frontend_url'));
+        return redirect()->route('admin.login');
     }
 }

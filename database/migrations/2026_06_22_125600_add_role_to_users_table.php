@@ -13,9 +13,13 @@ return new class extends Migration
             $table->string('role')->default('customer')->after('email');
         });
 
-        DB::table('users')
-            ->where('email', 'admin@gmail.com')
-            ->update(['role' => 'admin']);
+        $adminEmail = env('ADMIN_EMAIL');
+
+        if ($adminEmail) {
+            DB::table('users')
+                ->where('email', $adminEmail)
+                ->update(['role' => 'admin']);
+        }
     }
 
     public function down(): void
