@@ -4,7 +4,7 @@
 
 @section('content')
 
-    
+
     <section class="panel">
         <div class="topbar" style="margin-bottom: 12px;">
             <div>
@@ -64,7 +64,6 @@
                             <div class="row-actions">
                                 <a class="icon-btn edit" href="{{ route('admin.users.edit', $user) }}">
                                     <i class="bi bi-pencil"></i>
-                                    Edit
                                 </a>
                                 <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
                                     onsubmit="return confirm('Delete {{ addslashes($user->name) }}? This cannot be undone.')">
@@ -72,7 +71,6 @@
                                     @method('DELETE')
                                     <button class="icon-btn delete" type="submit">
                                         <i class="bi bi-trash3"></i>
-                                        Delete
                                     </button>
                                 </form>
                             </div>

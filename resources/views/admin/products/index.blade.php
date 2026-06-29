@@ -92,9 +92,6 @@
                                 <a class="icon-btn edit" href="{{ route('admin.products.edit', $product) }}"
                                     title="Edit">
                                     <i class="bi bi-pencil"></i>
-                                    <span class="material-symbols-outlined">
-                                        edit
-                                    </span>
                                 </a>
 
 
@@ -104,9 +101,6 @@
                                     @method('DELETE')
                                     <button class="icon-btn delete" type="submit" title="Delete">
                                         <i class="bi bi-trash3"></i>
-                                        <span class="material-symbols-outlined">
-                                            delete_outline
-                                        </span>
                                     </button>
                                 </form>
                             </div>

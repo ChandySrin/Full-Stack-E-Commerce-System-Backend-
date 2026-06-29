@@ -8,9 +8,31 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use OpenApi\Attributes as OA;
 
 class CheckoutController extends Controller
 {
+    #[OA\Post(
+        path: '/api/checkout',
+        operationId: 'checkout',
+        tags: ['Checkout'],
+        summary: 'Checkout cart and create order',
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['shipping_address', 'payment_method'],
+                properties: [
+                    new OA\Property(property: 'shipping_address', type: 'string', example: '221B Baker Street'),
+                    new OA\Property(property: 'payment_method', type: 'string', example: 'card'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: 'Checkout completed successfully'),
+            new OA\Response(response: 422, description: 'Cart empty or product out of stock'),
+        ]
+    )]
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -70,3 +92,4 @@ class CheckoutController extends Controller
         ], 201);
     }
 }
+

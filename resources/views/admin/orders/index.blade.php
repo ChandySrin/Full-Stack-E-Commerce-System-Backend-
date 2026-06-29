@@ -95,7 +95,6 @@
                                     @method('DELETE')
                                     <button class="icon-btn delete" type="submit">
                                         <i class="bi bi-trash3"></i>
-                                        Delete
                                     </button>
                                 </form>
                             </div>
